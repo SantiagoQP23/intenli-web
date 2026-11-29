@@ -1,5 +1,5 @@
 ---
-import { useTranslations, type Lang } from "@/i18n/ui";
+import { localePath, useTranslations, type Lang } from "@/i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -24,5 +24,10 @@ const play = import.meta.env.PUBLIC_PLAY_TESTING_URL as string | undefined;
       <span class="inline-flex rounded-full bg-primary text-on-primary px-6 py-3 font-semibold">{t("money.soon")}</span>
     )
   }
+  <a
+    href={localePath(lang, "/money/testers")}
+    class="inline-flex items-center rounded-full border border-border text-ink px-6 py-3 font-semibold hover:bg-surface"
+    >{t("money.becomeTester")}</a
+  >
   {play && <span class="text-sm text-muted">{t("money.appStore")}</span>}
 </div>
