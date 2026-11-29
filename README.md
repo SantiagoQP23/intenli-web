@@ -34,12 +34,11 @@ pnpm check && pnpm build && pnpm check:links
 | Variable | What |
 | --- | --- |
 | `PUBLIC_MONEY_API_URL` | Intenli Money API base URL, e.g. `https://api.intenli.com`. The delete-account pages call it from the browser |
-| `PUBLIC_PLAY_TESTING_URL` | Google Play testing invite. Empty shows "Coming soon" instead of the button |
 
 ## Deploy (Vercel)
 
 1. Import this repository in Vercel. It detects Astro; no adapter is needed.
-2. Set `PUBLIC_MONEY_API_URL` (and `PUBLIC_PLAY_TESTING_URL` when you have it) for Production and Preview.
+2. Set `PUBLIC_MONEY_API_URL` for Production and Preview.
 3. Add the `intenli.com` domain (and `www.intenli.com`, redirecting to it).
 4. On the API (Railway), add `https://intenli.com` to `CORS_ALLOWED_ORIGINS`, set `MAIL_API_KEY` (Resend) and `WEB_BASE_URL=https://intenli.com`, and verify `intenli.com` in Resend with its DNS records.
 

@@ -6,28 +6,16 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const play = import.meta.env.PUBLIC_PLAY_TESTING_URL as string | undefined;
 ---
 
+<!-- During closed testing the call to action is the testers page. -->
 <div class="flex flex-wrap items-center gap-3">
-  {
-    play ? (
-      <a
-        href={play}
-        rel="noopener"
-        class="inline-flex flex-col items-start rounded-full bg-primary text-on-primary px-6 py-3 hover:opacity-90"
-      >
-        <span class="font-semibold">{t("money.play")}</span>
-        <span class="text-xs opacity-75">{t("money.playHint")}</span>
-      </a>
-    ) : (
-      <span class="inline-flex rounded-full bg-primary text-on-primary px-6 py-3 font-semibold">{t("money.soon")}</span>
-    )
-  }
   <a
     href={localePath(lang, "/money/testers")}
-    class="inline-flex items-center rounded-full border border-border text-ink px-6 py-3 font-semibold hover:bg-surface"
-    >{t("money.becomeTester")}</a
+    class="inline-flex flex-col items-start rounded-full bg-primary text-on-primary px-6 py-3 hover:opacity-90"
   >
-  {play && <span class="text-sm text-muted">{t("money.appStore")}</span>}
+    <span class="font-semibold">{t("money.becomeTester")}</span>
+    <span class="text-xs opacity-75">{t("money.playHint")}</span>
+  </a>
+  <span class="text-sm text-muted">{t("money.appStore")}</span>
 </div>
