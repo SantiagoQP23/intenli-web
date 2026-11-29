@@ -13,11 +13,13 @@ const required = [
   "/money/terms",
   "/money/delete-account",
   "/money/delete-account/confirm",
+  "/money/testers",
   "/en/money",
   "/en/money/privacy",
   "/en/money/terms",
   "/en/money/delete-account",
   "/en/money/delete-account/confirm",
+  "/en/money/testers",
 ];
 
 // How Vercel (cleanUrls) resolves a path to a file.

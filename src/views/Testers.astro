@@ -1,0 +1,79 @@
+---
+import Base from "@/layouts/Base.astro";
+import { CONTACT_EMAIL, localePath, useTranslations, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Closed testing links for Intenli Money on Google Play.
+const TESTERS_GROUP_URL = "https://groups.google.com/g/teikio-testing";
+const PLAY_TESTING_URL = "https://play.google.com/apps/testing/com.intenli.money";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.intenli.money";
+
+const steps = [
+  { title: t("testers.step1"), action: t("testers.step1Action"), href: TESTERS_GROUP_URL, icon: "group" },
+  { title: t("testers.step2"), action: t("testers.step2Action"), href: PLAY_TESTING_URL, icon: "flask" },
+  { title: t("testers.step3"), action: t("testers.step3Action"), href: PLAY_STORE_URL, icon: "download" },
+] as const;
+---
+
+<Base lang={lang} path="/money/testers" title={t("testers.title")} description={t("testers.description")}>
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 pt-12 sm:pt-16">
+    <a href={localePath(lang, "/money")} class="text-sm text-ink-soft hover:text-ink">← {t("testers.back")}</a>
+
+    <p class="mt-8 text-sm font-semibold uppercase tracking-wide text-muted">{t("testers.eyebrow")}</p>
+    <h1 class="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">{t("testers.heading")}</h1>
+    <p class="mt-5 text-lg text-ink-soft leading-8">{t("testers.lead")}</p>
+    <p class="mt-3 text-lg text-ink-soft leading-8">{t("testers.stepsIntro")}</p>
+
+    <ol class="mt-8 flex flex-col gap-4">
+      {
+        steps.map((s, i) => (
+          <li class="rounded-3xl bg-surface-low border border-divider p-6">
+            <div class="flex items-center gap-3">
+              <span class="size-11 rounded-full bg-coin text-on-coin grid place-items-center" aria-hidden="true">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  {s.icon === "group" && (
+                    <Fragment set:html='<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' />
+                  )}
+                  {s.icon === "flask" && (
+                    <Fragment set:html='<path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>' />
+                  )}
+                  {s.icon === "download" && (
+                    <Fragment set:html='<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>' />
+                  )}
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-muted">{t("testers.step", { n: String(i + 1) })}</span>
+            </div>
+            <h2 class="mt-4 text-lg font-semibold">{s.title}</h2>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                "mt-4 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold",
+                i === 0 ? "bg-primary text-on-primary hover:opacity-90" : "border border-border text-ink hover:bg-surface",
+              ]}
+            >
+              {s.action}
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-12 rounded-3xl bg-coin text-on-coin px-6 py-10 sm:px-8 text-center">
+      <p class="text-2xl font-semibold tracking-tight text-balance">{t("testers.feedback")}</p>
+      <p class="mt-3 leading-7 opacity-85">{t("testers.thanks")}</p>
+      <p class="mt-6 text-sm">
+        {t("testers.contact")}{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="font-semibold underline underline-offset-4">{CONTACT_EMAIL}</a>
+      </p>
+    </div>
+  </div>
+</Base>
